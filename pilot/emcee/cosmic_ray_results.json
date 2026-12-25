@@ -1,0 +1,1892 @@
+{
+ "waiting": 0,
+ "table": {
+  "function_1d": {
+   "mutations": 45,
+   "test_1d only": 37,
+   "all five package tests": 38,
+   "with the two added tests": 39
+  },
+  "integrated_time": {
+   "mutations": 92,
+   "test_1d only": 50,
+   "all five package tests": 65,
+   "with the two added tests": 71
+  }
+ },
+ "mutations": [
+  {
+   "function": "function_1d",
+   "line": 31,
+   "operator": "AddNot",
+   "change": "if len(x.shape) != 1: -> if not len(x.shape) != 1:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 31,
+   "operator": "ReplaceComparisonOperator_NotEq_Gt",
+   "change": "if len(x.shape) != 1: -> if len(x.shape) > 1:",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "function_1d",
+   "line": 31,
+   "operator": "ReplaceComparisonOperator_NotEq_Lt",
+   "change": "if len(x.shape) != 1: -> if len(x.shape) < 1:",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "function_1d",
+   "line": 31,
+   "operator": "NumberReplacer",
+   "change": "if len(x.shape) != 1: -> if len(x.shape) != 2:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Sub_Add",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x + np.mean(x), n=2 * n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Sub_BitOr",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x | np.mean(x), n=2 * n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Sub_Div",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x / np.mean(x), n=2 * n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Sub_LShift",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x << np.mean(x), n=2 * n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Sub_Mul",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x * np.mean(x), n=2 * n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Sub_RShift",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x >> np.mean(x), n=2 * n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "NumberReplacer",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n= 1 * n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_acf_matches_direct_sum"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Mul_BitAnd",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n=2 & n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Mul_BitXor",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n=2 ^ n)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Mul_FloorDiv",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n=2 // n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Mul_Mod",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n=2 % n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Mul_RShift",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n=2 >> n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 37,
+   "operator": "ReplaceBinaryOperator_Mul_Add",
+   "change": "acf = np.fft.ifft(f * np.conjugate(f))[: len(x)].real -> acf = np.fft.ifft(f + np.conjugate(f))[: len(x)].real",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_nd"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 37,
+   "operator": "ReplaceBinaryOperator_Mul_BitOr",
+   "change": "acf = np.fft.ifft(f * np.conjugate(f))[: len(x)].real -> acf = np.fft.ifft(f | np.conjugate(f))[: len(x)].real",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 37,
+   "operator": "ReplaceBinaryOperator_Mul_Div",
+   "change": "acf = np.fft.ifft(f * np.conjugate(f))[: len(x)].real -> acf = np.fft.ifft(f / np.conjugate(f))[: len(x)].real",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_nd"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 37,
+   "operator": "ReplaceBinaryOperator_Mul_LShift",
+   "change": "acf = np.fft.ifft(f * np.conjugate(f))[: len(x)].real -> acf = np.fft.ifft(f << np.conjugate(f))[: len(x)].real",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 37,
+   "operator": "ReplaceBinaryOperator_Mul_Pow",
+   "change": "acf = np.fft.ifft(f * np.conjugate(f))[: len(x)].real -> acf = np.fft.ifft(f ** np.conjugate(f))[: len(x)].real",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 37,
+   "operator": "ReplaceBinaryOperator_Mul_Sub",
+   "change": "acf = np.fft.ifft(f * np.conjugate(f))[: len(x)].real -> acf = np.fft.ifft(f - np.conjugate(f))[: len(x)].real",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 38,
+   "operator": "NumberReplacer",
+   "change": "acf /= acf[0] -> acf /= acf[ -1]",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 49,
+   "operator": "NumberReplacer",
+   "change": "def integrated_time(x, c=5, tol=50, quiet=False, has_walkers=True): -> def integrated_time(x, c= 4, tol=50, quiet=False, has_walkers=True):",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 49,
+   "operator": "NumberReplacer",
+   "change": "def integrated_time(x, c=5, tol=50, quiet=False, has_walkers=True): -> def integrated_time(x, c=5, tol= 49, quiet=False, has_walkers=True):",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 49,
+   "operator": "ReplaceTrueWithFalse",
+   "change": "def integrated_time(x, c=5, tol=50, quiet=False, has_walkers=True): -> def integrated_time(x, c=5, tol=50, quiet=False, has_walkers=False):",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 84,
+   "operator": "ReplaceComparisonOperator_Eq_Gt",
+   "change": "if len(x.shape) == 1: -> if len(x.shape) > 1:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 84,
+   "operator": "ReplaceComparisonOperator_Eq_Lt",
+   "change": "if len(x.shape) == 1: -> if len(x.shape) < 1:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_ar1_time",
+    "test_autocorr_multi_works"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 84,
+   "operator": "ReplaceComparisonOperator_Eq_NotEq",
+   "change": "if len(x.shape) == 1: -> if len(x.shape) != 1:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 84,
+   "operator": "NumberReplacer",
+   "change": "if len(x.shape) == 1: -> if len(x.shape) == 0:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_ar1_time",
+    "test_autocorr_multi_works"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 86,
+   "operator": "ReplaceComparisonOperator_Eq_Gt",
+   "change": "if len(x.shape) == 2: -> if len(x.shape) > 2:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 86,
+   "operator": "ReplaceComparisonOperator_Eq_Lt",
+   "change": "if len(x.shape) == 2: -> if len(x.shape) < 2:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 86,
+   "operator": "ReplaceComparisonOperator_Eq_NotEq",
+   "change": "if len(x.shape) == 2: -> if len(x.shape) != 2:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 86,
+   "operator": "NumberReplacer",
+   "change": "if len(x.shape) == 2: -> if len(x.shape) == 1:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 87,
+   "operator": "ReplaceUnaryOperator_Delete_Not",
+   "change": "if not has_walkers: -> if  has_walkers:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_nd_without_walkers"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 91,
+   "operator": "ReplaceComparisonOperator_NotEq_Eq",
+   "change": "if len(x.shape) != 3: -> if len(x.shape) == 3:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 91,
+   "operator": "ReplaceComparisonOperator_NotEq_GtE",
+   "change": "if len(x.shape) != 3: -> if len(x.shape) >= 3:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 91,
+   "operator": "ReplaceComparisonOperator_NotEq_LtE",
+   "change": "if len(x.shape) != 3: -> if len(x.shape) <= 3:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 91,
+   "operator": "NumberReplacer",
+   "change": "if len(x.shape) != 3: -> if len(x.shape) != 2:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 101,
+   "operator": "ZeroIterationForLoop",
+   "change": "for k in range(n_w): -> for k in []:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "NumberReplacer",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 1.0 * np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Mul_BitAnd",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 & np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Mul_BitXor",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 ^ np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Mul_FloorDiv",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 // np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Mul_Mod",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 % np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Mul_RShift",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 >> np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Sub_Add",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) + 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_ar1_time"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Sub_BitOr",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) | 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Sub_Div",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) / 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_ar1_time"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Sub_LShift",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) << 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Sub_Mul",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) * 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_ar1_time"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Sub_RShift",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) >> 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "NumberReplacer",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) - 0.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_ar1_time"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceBinaryOperator_Mul_BitAnd",
+   "change": "flag = tol * tau_est > n_t -> flag = tol & tau_est > n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceBinaryOperator_Mul_BitXor",
+   "change": "flag = tol * tau_est > n_t -> flag = tol ^ tau_est > n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceBinaryOperator_Mul_FloorDiv",
+   "change": "flag = tol * tau_est > n_t -> flag = tol // tau_est > n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceBinaryOperator_Mul_Mod",
+   "change": "flag = tol * tau_est > n_t -> flag = tol % tau_est > n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceBinaryOperator_Mul_RShift",
+   "change": "flag = tol * tau_est > n_t -> flag = tol >> tau_est > n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceComparisonOperator_Gt_Eq",
+   "change": "flag = tol * tau_est > n_t -> flag = tol * tau_est == n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceComparisonOperator_Gt_Is",
+   "change": "flag = tol * tau_est > n_t -> flag = tol * tau_est is n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceComparisonOperator_Gt_Lt",
+   "change": "flag = tol * tau_est > n_t -> flag = tol * tau_est < n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceComparisonOperator_Gt_NotEq",
+   "change": "flag = tol * tau_est > n_t -> flag = tol * tau_est != n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 118,
+   "operator": "ReplaceBinaryOperator_Div_Add",
+   "change": "msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t / tol, tau_est) -> msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t + tol, tau_est)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 118,
+   "operator": "ReplaceBinaryOperator_Div_BitOr",
+   "change": "msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t / tol, tau_est) -> msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t | tol, tau_est)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 118,
+   "operator": "ReplaceBinaryOperator_Div_FloorDiv",
+   "change": "msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t / tol, tau_est) -> msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t // tol, tau_est)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 118,
+   "operator": "ReplaceBinaryOperator_Div_Mod",
+   "change": "msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t / tol, tau_est) -> msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t % tol, tau_est)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 118,
+   "operator": "ReplaceBinaryOperator_Div_Pow",
+   "change": "msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t / tol, tau_est) -> msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t ** tol, tau_est)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 118,
+   "operator": "ReplaceBinaryOperator_Div_Sub",
+   "change": "msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t / tol, tau_est) -> msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t - tol, tau_est)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 119,
+   "operator": "ReplaceUnaryOperator_Delete_Not",
+   "change": "if not quiet: -> if  quiet:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 31,
+   "operator": "ReplaceComparisonOperator_NotEq_Eq",
+   "change": "if len(x.shape) != 1: -> if len(x.shape) == 1:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 31,
+   "operator": "ReplaceComparisonOperator_NotEq_GtE",
+   "change": "if len(x.shape) != 1: -> if len(x.shape) >= 1:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 31,
+   "operator": "ReplaceComparisonOperator_NotEq_LtE",
+   "change": "if len(x.shape) != 1: -> if len(x.shape) <= 1:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 31,
+   "operator": "NumberReplacer",
+   "change": "if len(x.shape) != 1: -> if len(x.shape) != 0:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Sub_BitAnd",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x & np.mean(x), n=2 * n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Sub_BitXor",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x ^ np.mean(x), n=2 * n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Sub_FloorDiv",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x // np.mean(x), n=2 * n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Sub_Mod",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x % np.mean(x), n=2 * n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Sub_Pow",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x ** np.mean(x), n=2 * n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "NumberReplacer",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n= 3 * n)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Mul_Add",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n=2 + n)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Mul_BitOr",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n=2 | n)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Mul_Div",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n=2 / n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Mul_LShift",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n=2 << n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Mul_Pow",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n=2 ** n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 36,
+   "operator": "ReplaceBinaryOperator_Mul_Sub",
+   "change": "f = np.fft.fft(x - np.mean(x), n=2 * n) -> f = np.fft.fft(x - np.mean(x), n=2 - n)",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 37,
+   "operator": "ReplaceBinaryOperator_Mul_BitAnd",
+   "change": "acf = np.fft.ifft(f * np.conjugate(f))[: len(x)].real -> acf = np.fft.ifft(f & np.conjugate(f))[: len(x)].real",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 37,
+   "operator": "ReplaceBinaryOperator_Mul_BitXor",
+   "change": "acf = np.fft.ifft(f * np.conjugate(f))[: len(x)].real -> acf = np.fft.ifft(f ^ np.conjugate(f))[: len(x)].real",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 37,
+   "operator": "ReplaceBinaryOperator_Mul_FloorDiv",
+   "change": "acf = np.fft.ifft(f * np.conjugate(f))[: len(x)].real -> acf = np.fft.ifft(f // np.conjugate(f))[: len(x)].real",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 37,
+   "operator": "ReplaceBinaryOperator_Mul_Mod",
+   "change": "acf = np.fft.ifft(f * np.conjugate(f))[: len(x)].real -> acf = np.fft.ifft(f % np.conjugate(f))[: len(x)].real",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 37,
+   "operator": "ReplaceBinaryOperator_Mul_RShift",
+   "change": "acf = np.fft.ifft(f * np.conjugate(f))[: len(x)].real -> acf = np.fft.ifft(f >> np.conjugate(f))[: len(x)].real",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "function_1d",
+   "line": 38,
+   "operator": "NumberReplacer",
+   "change": "acf /= acf[0] -> acf /= acf[ 1]",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_acf_matches_direct_sum",
+    "test_ar1_time",
+    "test_autocorr_multi_works"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 49,
+   "operator": "NumberReplacer",
+   "change": "def integrated_time(x, c=5, tol=50, quiet=False, has_walkers=True): -> def integrated_time(x, c= 6, tol=50, quiet=False, has_walkers=True):",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 49,
+   "operator": "NumberReplacer",
+   "change": "def integrated_time(x, c=5, tol=50, quiet=False, has_walkers=True): -> def integrated_time(x, c=5, tol= 51, quiet=False, has_walkers=True):",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 49,
+   "operator": "ReplaceFalseWithTrue",
+   "change": "def integrated_time(x, c=5, tol=50, quiet=False, has_walkers=True): -> def integrated_time(x, c=5, tol=50, quiet=True, has_walkers=True):",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 84,
+   "operator": "AddNot",
+   "change": "if len(x.shape) == 1: -> if not len(x.shape) == 1:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 84,
+   "operator": "ReplaceComparisonOperator_Eq_GtE",
+   "change": "if len(x.shape) == 1: -> if len(x.shape) >= 1:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 84,
+   "operator": "ReplaceComparisonOperator_Eq_LtE",
+   "change": "if len(x.shape) == 1: -> if len(x.shape) <= 1:",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 84,
+   "operator": "NumberReplacer",
+   "change": "if len(x.shape) == 1: -> if len(x.shape) == 2:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 86,
+   "operator": "AddNot",
+   "change": "if len(x.shape) == 2: -> if not len(x.shape) == 2:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 86,
+   "operator": "ReplaceComparisonOperator_Eq_GtE",
+   "change": "if len(x.shape) == 2: -> if len(x.shape) >= 2:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd_without_walkers"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 86,
+   "operator": "ReplaceComparisonOperator_Eq_LtE",
+   "change": "if len(x.shape) == 2: -> if len(x.shape) <= 2:",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 86,
+   "operator": "NumberReplacer",
+   "change": "if len(x.shape) == 2: -> if len(x.shape) == 3:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 87,
+   "operator": "AddNot",
+   "change": "if not has_walkers: -> if not not has_walkers:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_nd_without_walkers"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 91,
+   "operator": "AddNot",
+   "change": "if len(x.shape) != 3: -> if not len(x.shape) != 3:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 91,
+   "operator": "ReplaceComparisonOperator_NotEq_Gt",
+   "change": "if len(x.shape) != 3: -> if len(x.shape) > 3:",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 91,
+   "operator": "ReplaceComparisonOperator_NotEq_Lt",
+   "change": "if len(x.shape) != 3: -> if len(x.shape) < 3:",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 91,
+   "operator": "NumberReplacer",
+   "change": "if len(x.shape) != 3: -> if len(x.shape) != 4:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 99,
+   "operator": "ZeroIterationForLoop",
+   "change": "for d in range(n_d): -> for d in []:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "NumberReplacer",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 3.0 * np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_nd"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Mul_Add",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 + np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_nd"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Mul_BitOr",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 | np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Mul_Div",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 / np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Mul_LShift",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 << np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Mul_Pow",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 ** np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_nd",
+    "test_nd_without_walkers"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Mul_Sub",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 - np.cumsum(f) - 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Sub_BitAnd",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) & 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Sub_BitXor",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) ^ 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Sub_FloorDiv",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) // 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_ar1_time"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Sub_Mod",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) % 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "ReplaceBinaryOperator_Sub_Pow",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) ** 1.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_ar1_time"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 104,
+   "operator": "NumberReplacer",
+   "change": "taus = 2.0 * np.cumsum(f) - 1.0 -> taus = 2.0 * np.cumsum(f) - 2.0",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_nd",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceBinaryOperator_Mul_Add",
+   "change": "flag = tol * tau_est > n_t -> flag = tol + tau_est > n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceBinaryOperator_Mul_BitOr",
+   "change": "flag = tol * tau_est > n_t -> flag = tol | tau_est > n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceBinaryOperator_Mul_Div",
+   "change": "flag = tol * tau_est > n_t -> flag = tol / tau_est > n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceBinaryOperator_Mul_LShift",
+   "change": "flag = tol * tau_est > n_t -> flag = tol << tau_est > n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceBinaryOperator_Mul_Pow",
+   "change": "flag = tol * tau_est > n_t -> flag = tol ** tau_est > n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_nd",
+    "test_nd_without_walkers"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceBinaryOperator_Mul_Sub",
+   "change": "flag = tol * tau_est > n_t -> flag = tol - tau_est > n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceComparisonOperator_Gt_GtE",
+   "change": "flag = tol * tau_est > n_t -> flag = tol * tau_est >= n_t",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceComparisonOperator_Gt_IsNot",
+   "change": "flag = tol * tau_est > n_t -> flag = tol * tau_est is not n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 109,
+   "operator": "ReplaceComparisonOperator_Gt_LtE",
+   "change": "flag = tol * tau_est > n_t -> flag = tol * tau_est <= n_t",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 112,
+   "operator": "AddNot",
+   "change": "if np.any(flag): -> if not np.any(flag):",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_1d",
+    "test_ar1_time",
+    "test_autocorr_multi_works",
+    "test_nd",
+    "test_nd_without_walkers",
+    "test_too_short"
+   ]
+  },
+  {
+   "function": "integrated_time",
+   "line": 118,
+   "operator": "ReplaceBinaryOperator_Div_BitAnd",
+   "change": "msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t / tol, tau_est) -> msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t & tol, tau_est)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 118,
+   "operator": "ReplaceBinaryOperator_Div_BitXor",
+   "change": "msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t / tol, tau_est) -> msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t ^ tol, tau_est)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 118,
+   "operator": "ReplaceBinaryOperator_Div_LShift",
+   "change": "msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t / tol, tau_est) -> msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t << tol, tau_est)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 118,
+   "operator": "ReplaceBinaryOperator_Div_Mul",
+   "change": "msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t / tol, tau_est) -> msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t * tol, tau_est)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 118,
+   "operator": "ReplaceBinaryOperator_Div_RShift",
+   "change": "msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t / tol, tau_est) -> msg += \"N/{0} = {1:.0f};\\ntau: {2}\".format(tol, n_t >> tol, tau_est)",
+   "outcome": "survived",
+   "worker": "normal",
+   "noticed_by": []
+  },
+  {
+   "function": "integrated_time",
+   "line": 119,
+   "operator": "AddNot",
+   "change": "if not quiet: -> if not not quiet:",
+   "outcome": "killed",
+   "worker": "normal",
+   "noticed_by": [
+    "test_too_short"
+   ]
+  }
+ ]
+}

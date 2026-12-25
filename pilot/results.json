@@ -1,0 +1,404 @@
+[
+ {
+  "function": "decay",
+  "variant": "wrong",
+  "tests_pass": {
+   "independent": false,
+   "circular": true
+  },
+  "faults": 3,
+  "noticed": {
+   "independent": 0,
+   "circular": 3
+  },
+  "unexplained": [
+   {
+    "line": 5,
+    "code": "return n0 * math.exp(-t / half_life)",
+    "changes": [
+     "Div -> Mult",
+     "Mult -> Div",
+     "sign flipped"
+    ]
+   }
+  ],
+  "verdict": "CONTRADICTED"
+ },
+ {
+  "function": "decay",
+  "variant": "right",
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "faults": 5,
+  "noticed": {
+   "independent": 5,
+   "circular": 5
+  },
+  "unexplained": [],
+  "verdict": "SUPPORTED"
+ },
+ {
+  "function": "sample_variance",
+  "variant": "wrong",
+  "tests_pass": {
+   "independent": false,
+   "circular": true
+  },
+  "faults": 5,
+  "noticed": {
+   "independent": 0,
+   "circular": 5
+  },
+  "unexplained": [
+   {
+    "line": 5,
+    "code": "return sum((x - sum(xs) / len(xs)) ** 2 for x in xs) / len(xs)",
+    "changes": [
+     "2 -> 3",
+     "Div -> Mult",
+     "Div -> Mult #2",
+     "Pow -> Mult",
+     "Sub -> Add"
+    ]
+   }
+  ],
+  "verdict": "CONTRADICTED"
+ },
+ {
+  "function": "sample_variance",
+  "variant": "right",
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "faults": 7,
+  "noticed": {
+   "independent": 6,
+   "circular": 7
+  },
+  "unexplained": [
+   {
+    "line": 5,
+    "code": "return sum((x - sum(xs) / len(xs)) ** 2 for x in xs) / (len(xs) - 1)",
+    "changes": [
+     "Div -> Mult"
+    ]
+   }
+  ],
+  "verdict": "WEAK"
+ },
+ {
+  "function": "standard_error",
+  "variant": "wrong",
+  "tests_pass": {
+   "independent": false,
+   "circular": true
+  },
+  "faults": 1,
+  "noticed": {
+   "independent": 0,
+   "circular": 1
+  },
+  "unexplained": [
+   {
+    "line": 5,
+    "code": "return sd / n",
+    "changes": [
+     "Div -> Mult"
+    ]
+   }
+  ],
+  "verdict": "CONTRADICTED"
+ },
+ {
+  "function": "standard_error",
+  "variant": "right",
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "faults": 3,
+  "noticed": {
+   "independent": 3,
+   "circular": 3
+  },
+  "unexplained": [],
+  "verdict": "SUPPORTED"
+ },
+ {
+  "function": "simpson_cell",
+  "variant": "wrong",
+  "tests_pass": {
+   "independent": false,
+   "circular": true
+  },
+  "faults": 11,
+  "noticed": {
+   "independent": 0,
+   "circular": 10
+  },
+  "unexplained": [
+   {
+    "line": 5,
+    "code": "return (b - a) / 6 * (g(a) + 2 * g((a + b) / 2) + g(b))",
+    "changes": [
+     "2 -> 3",
+     "2 -> 3 #2",
+     "6 -> 7",
+     "Add -> Sub",
+     "Add -> Sub #2",
+     "Add -> Sub #3",
+     "Div -> Mult",
+     "Div -> Mult #2",
+     "Mult -> Div",
+     "Mult -> Div #2",
+     "Sub -> Add"
+    ]
+   }
+  ],
+  "verdict": "CONTRADICTED"
+ },
+ {
+  "function": "simpson_cell",
+  "variant": "right",
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "faults": 11,
+  "noticed": {
+   "independent": 10,
+   "circular": 10
+  },
+  "unexplained": [
+   {
+    "line": 5,
+    "code": "return (b - a) / 6 * (g(a) + 4 * g((a + b) / 2) + g(b))",
+    "changes": [
+     "Mult -> Div #2"
+    ]
+   }
+  ],
+  "verdict": "WEAK"
+ },
+ {
+  "function": "gas_pressure",
+  "variant": "wrong",
+  "tests_pass": {
+   "independent": false,
+   "circular": true
+  },
+  "faults": 4,
+  "noticed": {
+   "independent": 0,
+   "circular": 4
+  },
+  "unexplained": [
+   {
+    "line": 5,
+    "code": "return n * 8.314462618 * temp_c / volume",
+    "changes": [
+     "8.314462618 -> 9.314462618",
+     "Div -> Mult",
+     "Mult -> Div",
+     "Mult -> Div #2"
+    ]
+   }
+  ],
+  "verdict": "CONTRADICTED"
+ },
+ {
+  "function": "gas_pressure",
+  "variant": "right",
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "faults": 6,
+  "noticed": {
+   "independent": 6,
+   "circular": 6
+  },
+  "unexplained": [],
+  "verdict": "SUPPORTED"
+ },
+ {
+  "function": "relativistic_energy",
+  "variant": "wrong",
+  "tests_pass": {
+   "independent": false,
+   "circular": true
+  },
+  "faults": 5,
+  "noticed": {
+   "independent": 0,
+   "circular": 5
+  },
+  "unexplained": [
+   {
+    "line": 5,
+    "code": "return 0.5 * m * v ** 2",
+    "changes": [
+     "0.5 -> 1.5",
+     "2 -> 3",
+     "Mult -> Div",
+     "Mult -> Div #2",
+     "Pow -> Mult"
+    ]
+   }
+  ],
+  "verdict": "CONTRADICTED"
+ },
+ {
+  "function": "relativistic_energy",
+  "variant": "right",
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "faults": 15,
+  "noticed": {
+   "independent": 12,
+   "circular": 13
+  },
+  "unexplained": [
+   {
+    "line": 5,
+    "code": "return m * 299792458.0 ** 2 * (1 / math.sqrt(1 - (v / 299792458.0) ** 2) - 1)",
+    "changes": [
+     "299792458.0 -> 299792459.0",
+     "299792458.0 -> 299792459.0 #2",
+     "Mult -> Div"
+    ]
+   }
+  ],
+  "verdict": "WEAK"
+ },
+ {
+  "function": "elastic_velocity",
+  "variant": "wrong",
+  "tests_pass": {
+   "independent": false,
+   "circular": true
+  },
+  "faults": 4,
+  "noticed": {
+   "independent": 0,
+   "circular": 4
+  },
+  "unexplained": [
+   {
+    "line": 5,
+    "code": "return (m1 - m2) / (m1 + m2) * u",
+    "changes": [
+     "Add -> Sub",
+     "Div -> Mult",
+     "Mult -> Div",
+     "Sub -> Add"
+    ]
+   }
+  ],
+  "verdict": "CONTRADICTED"
+ },
+ {
+  "function": "elastic_velocity",
+  "variant": "right",
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "faults": 5,
+  "noticed": {
+   "independent": 5,
+   "circular": 5
+  },
+  "unexplained": [],
+  "verdict": "SUPPORTED"
+ },
+ {
+  "function": "serial_dilution",
+  "variant": "wrong",
+  "tests_pass": {
+   "independent": false,
+   "circular": true
+  },
+  "faults": 2,
+  "noticed": {
+   "independent": 0,
+   "circular": 2
+  },
+  "unexplained": [
+   {
+    "line": 5,
+    "code": "return c0 / (factor * steps)",
+    "changes": [
+     "Div -> Mult",
+     "Mult -> Div"
+    ]
+   }
+  ],
+  "verdict": "CONTRADICTED"
+ },
+ {
+  "function": "serial_dilution",
+  "variant": "right",
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "faults": 2,
+  "noticed": {
+   "independent": 2,
+   "circular": 2
+  },
+  "unexplained": [],
+  "verdict": "SUPPORTED"
+ },
+ {
+  "function": "sample_variance",
+  "variant": "answered",
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "faults": 7,
+  "noticed": {
+   "independent": 7,
+   "circular": 7
+  },
+  "unexplained": [],
+  "verdict": "SUPPORTED"
+ },
+ {
+  "function": "simpson_cell",
+  "variant": "answered",
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "faults": 11,
+  "noticed": {
+   "independent": 11,
+   "circular": 10
+  },
+  "unexplained": [],
+  "verdict": "SUPPORTED"
+ },
+ {
+  "function": "relativistic_energy",
+  "variant": "answered",
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "faults": 15,
+  "noticed": {
+   "independent": 13,
+   "circular": 13
+  },
+  "unexplained": [],
+  "verdict": "SUPPORTED"
+ }
+]

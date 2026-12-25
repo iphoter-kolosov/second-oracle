@@ -1,0 +1,168 @@
+# emcee 3.1.6: all five tests of the package for autocorr.py, then the same with the added tests and one recorded reason.
+
+[[claim]]
+id = "function_1d:package"
+statement = "function_1d"
+file = "emcee/autocorr.py"
+function = "function_1d"
+code_author = "emcee"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_1d"
+author = "emcee"
+oracle = "analytic"
+source = "AR(1) time (1+a)/(1-a) = 19 for a = 0.9"
+checked_by = "pilot"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_nd"
+author = "emcee"
+oracle = "analytic"
+source = "AR(1) time (1+a)/(1-a) = 19 for a = 0.9"
+checked_by = "pilot"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_nd_without_walkers"
+author = "emcee"
+oracle = "none"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_too_short"
+author = "emcee"
+oracle = "none"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_autocorr_multi_works"
+author = "emcee"
+oracle = "none"
+
+[[claim]]
+id = "function_1d:package+extra"
+statement = "function_1d"
+file = "emcee/autocorr.py"
+function = "function_1d"
+code_author = "emcee"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_1d"
+author = "emcee"
+oracle = "analytic"
+source = "AR(1) time (1+a)/(1-a) = 19 for a = 0.9"
+checked_by = "pilot"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_nd"
+author = "emcee"
+oracle = "analytic"
+source = "AR(1) time (1+a)/(1-a) = 19 for a = 0.9"
+checked_by = "pilot"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_nd_without_walkers"
+author = "emcee"
+oracle = "none"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_too_short"
+author = "emcee"
+oracle = "none"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_autocorr_multi_works"
+author = "emcee"
+oracle = "none"
+
+[[claim.test]]
+node = "test_known_times.py::test_acf_matches_direct_sum"
+author = "pilot"
+oracle = "analytic"
+source = "Definition of the autocorrelation function, summed directly"
+
+[[claim.test]]
+node = "test_known_times.py::test_acf_needs_the_fft_padding"
+author = "pilot"
+oracle = "analytic"
+source = "Definition of the autocorrelation function, summed directly, on a power-of-two length"
+
+[[claim.harmless]]
+code = "f = np.fft.fft(x - np.mean(x), n=2 * n)"
+changes = ["2 -> 3"]
+reason = "More padding than needed; the result is the same"
+
+[[claim]]
+id = "integrated_time:package"
+statement = "integrated_time"
+file = "emcee/autocorr.py"
+function = "integrated_time"
+code_author = "emcee"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_1d"
+author = "emcee"
+oracle = "analytic"
+source = "AR(1) time (1+a)/(1-a) = 19 for a = 0.9"
+checked_by = "pilot"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_nd"
+author = "emcee"
+oracle = "analytic"
+source = "AR(1) time (1+a)/(1-a) = 19 for a = 0.9"
+checked_by = "pilot"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_nd_without_walkers"
+author = "emcee"
+oracle = "none"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_too_short"
+author = "emcee"
+oracle = "none"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_autocorr_multi_works"
+author = "emcee"
+oracle = "none"
+
+[[claim]]
+id = "integrated_time:package+extra"
+statement = "integrated_time"
+file = "emcee/autocorr.py"
+function = "integrated_time"
+code_author = "emcee"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_1d"
+author = "emcee"
+oracle = "analytic"
+source = "AR(1) time (1+a)/(1-a) = 19 for a = 0.9"
+checked_by = "pilot"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_nd"
+author = "emcee"
+oracle = "analytic"
+source = "AR(1) time (1+a)/(1-a) = 19 for a = 0.9"
+checked_by = "pilot"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_nd_without_walkers"
+author = "emcee"
+oracle = "none"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_too_short"
+author = "emcee"
+oracle = "none"
+
+[[claim.test]]
+node = "emcee/tests/unit/test_autocorr.py::test_autocorr_multi_works"
+author = "emcee"
+oracle = "none"
+
+[[claim.test]]
+node = "test_known_times.py::test_ar1_time"
+author = "pilot"
+oracle = "analytic"
+source = "AR(1) time (1+a)/(1-a) for a = 0, 0.5, 0.8"

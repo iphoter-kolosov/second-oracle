@@ -1,0 +1,11 @@
+--- pymbar/other_estimators.py
++++ pymbar/other_estimators.py
+@@ -633,7 +633,7 @@
+             g = timeseries.statistical_inefficiency(x, x)
+ 
+         # Estimate standard error of E[x].
+-        dx = np.std(x) / np.sqrt(T / g)
++        dx = np.std(x) / np.sqrt(T * g)
+ 
+         # dDeltaF = <x>^-1 dx
+         dDeltaF = dx / Ex

@@ -1,0 +1,8 @@
+[cosmic-ray]
+module-path = "emcee/autocorr.py"
+timeout = 60.0
+excluded-modules = []
+test-command = "python -B -m pytest -q --tb=no -rfE -p no:cacheprovider emcee/tests/unit/test_autocorr.py test_known_times.py"
+
+[cosmic-ray.distributor]
+name = "local"

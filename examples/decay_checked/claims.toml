@@ -1,0 +1,17 @@
+[[claim]]
+id = "decay"
+statement = "Amount of a radioactive isotope left after time t"
+file = "decay.py"
+function = "remaining"
+code_author = "model-a"
+
+[[claim.test]]
+node = "test_decay.py::test_matches_formula"
+author = "model-a"
+oracle = "same-formula"
+
+[[claim.test]]
+node = "test_definition.py::test_halves_every_half_life"
+author = "human"
+oracle = "analytic"
+source = "Definition: after one half-life, half of the initial amount remains"

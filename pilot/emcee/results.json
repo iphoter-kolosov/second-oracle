@@ -1,0 +1,359 @@
+[
+ {
+  "claim": "function_1d:package",
+  "statement": "function_1d",
+  "verdict": "WEAK",
+  "code": {
+   "file": "emcee/autocorr.py",
+   "function": "function_1d",
+   "author": "emcee",
+   "sha256": "df747988b68369be6fd31397fb619021c385d0bda5b112bfd682665b912d0b1b"
+  },
+  "tests": [
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_1d",
+    "author": "emcee",
+    "oracle": "analytic",
+    "source": "AR(1) time (1+a)/(1-a) = 19 for a = 0.9",
+    "checked_by": "pilot",
+    "independent": true
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_nd",
+    "author": "emcee",
+    "oracle": "analytic",
+    "source": "AR(1) time (1+a)/(1-a) = 19 for a = 0.9",
+    "checked_by": "pilot",
+    "independent": true
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_nd_without_walkers",
+    "author": "emcee",
+    "oracle": "none",
+    "source": "",
+    "checked_by": "",
+    "independent": false
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_too_short",
+    "author": "emcee",
+    "oracle": "none",
+    "source": "",
+    "checked_by": "",
+    "independent": false
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_autocorr_multi_works",
+    "author": "emcee",
+    "oracle": "none",
+    "source": "",
+    "checked_by": "",
+    "independent": false
+   }
+  ],
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "planted_faults": {
+   "total": 6,
+   "noticed": {
+    "independent": 4,
+    "circular": 4
+   },
+   "unexplained": [
+    {
+     "line": 36,
+     "code": "f = np.fft.fft(x - np.mean(x), n=2 * n)",
+     "changes": [
+      "2 -> 3"
+     ]
+    },
+    {
+     "line": 38,
+     "code": "acf /= acf[0]",
+     "changes": [
+      "0 -> 1"
+     ]
+    }
+   ],
+   "explained": []
+  },
+  "stale_reasons": [],
+  "human_signoff": null
+ },
+ {
+  "claim": "function_1d:package+extra",
+  "statement": "function_1d",
+  "verdict": "SUPPORTED",
+  "code": {
+   "file": "emcee/autocorr.py",
+   "function": "function_1d",
+   "author": "emcee",
+   "sha256": "df747988b68369be6fd31397fb619021c385d0bda5b112bfd682665b912d0b1b"
+  },
+  "tests": [
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_1d",
+    "author": "emcee",
+    "oracle": "analytic",
+    "source": "AR(1) time (1+a)/(1-a) = 19 for a = 0.9",
+    "checked_by": "pilot",
+    "independent": true
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_nd",
+    "author": "emcee",
+    "oracle": "analytic",
+    "source": "AR(1) time (1+a)/(1-a) = 19 for a = 0.9",
+    "checked_by": "pilot",
+    "independent": true
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_nd_without_walkers",
+    "author": "emcee",
+    "oracle": "none",
+    "source": "",
+    "checked_by": "",
+    "independent": false
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_too_short",
+    "author": "emcee",
+    "oracle": "none",
+    "source": "",
+    "checked_by": "",
+    "independent": false
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_autocorr_multi_works",
+    "author": "emcee",
+    "oracle": "none",
+    "source": "",
+    "checked_by": "",
+    "independent": false
+   },
+   {
+    "node": "test_known_times.py::test_acf_matches_direct_sum",
+    "author": "pilot",
+    "oracle": "analytic",
+    "source": "Definition of the autocorrelation function, summed directly",
+    "checked_by": "",
+    "independent": true
+   },
+   {
+    "node": "test_known_times.py::test_acf_needs_the_fft_padding",
+    "author": "pilot",
+    "oracle": "analytic",
+    "source": "Definition of the autocorrelation function, summed directly, on a power-of-two length",
+    "checked_by": "",
+    "independent": true
+   }
+  ],
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "planted_faults": {
+   "total": 6,
+   "noticed": {
+    "independent": 5,
+    "circular": 4
+   },
+   "unexplained": [],
+   "explained": [
+    {
+     "line": 36,
+     "code": "f = np.fft.fft(x - np.mean(x), n=2 * n)",
+     "change": "2 -> 3",
+     "reason": "More padding than needed; the result is the same"
+    }
+   ]
+  },
+  "stale_reasons": [],
+  "human_signoff": null
+ },
+ {
+  "claim": "integrated_time:package",
+  "statement": "integrated_time",
+  "verdict": "WEAK",
+  "code": {
+   "file": "emcee/autocorr.py",
+   "function": "integrated_time",
+   "author": "emcee",
+   "sha256": "df747988b68369be6fd31397fb619021c385d0bda5b112bfd682665b912d0b1b"
+  },
+  "tests": [
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_1d",
+    "author": "emcee",
+    "oracle": "analytic",
+    "source": "AR(1) time (1+a)/(1-a) = 19 for a = 0.9",
+    "checked_by": "pilot",
+    "independent": true
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_nd",
+    "author": "emcee",
+    "oracle": "analytic",
+    "source": "AR(1) time (1+a)/(1-a) = 19 for a = 0.9",
+    "checked_by": "pilot",
+    "independent": true
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_nd_without_walkers",
+    "author": "emcee",
+    "oracle": "none",
+    "source": "",
+    "checked_by": "",
+    "independent": false
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_too_short",
+    "author": "emcee",
+    "oracle": "none",
+    "source": "",
+    "checked_by": "",
+    "independent": false
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_autocorr_multi_works",
+    "author": "emcee",
+    "oracle": "none",
+    "source": "",
+    "checked_by": "",
+    "independent": false
+   }
+  ],
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "planted_faults": {
+   "total": 10,
+   "noticed": {
+    "independent": 6,
+    "circular": 6
+   },
+   "unexplained": [
+    {
+     "line": 49,
+     "code": "def integrated_time(x, c=5, tol=50, quiet=False, has_walkers=True):",
+     "changes": [
+      "5 -> 6",
+      "50 -> 51"
+     ]
+    },
+    {
+     "line": 104,
+     "code": "taus = 2.0 * np.cumsum(f) - 1.0",
+     "changes": [
+      "Sub -> Add"
+     ]
+    },
+    {
+     "line": 109,
+     "code": "flag = tol * tau_est > n_t",
+     "changes": [
+      "Mult -> Div"
+     ]
+    }
+   ],
+   "explained": []
+  },
+  "stale_reasons": [],
+  "human_signoff": null
+ },
+ {
+  "claim": "integrated_time:package+extra",
+  "statement": "integrated_time",
+  "verdict": "WEAK",
+  "code": {
+   "file": "emcee/autocorr.py",
+   "function": "integrated_time",
+   "author": "emcee",
+   "sha256": "df747988b68369be6fd31397fb619021c385d0bda5b112bfd682665b912d0b1b"
+  },
+  "tests": [
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_1d",
+    "author": "emcee",
+    "oracle": "analytic",
+    "source": "AR(1) time (1+a)/(1-a) = 19 for a = 0.9",
+    "checked_by": "pilot",
+    "independent": true
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_nd",
+    "author": "emcee",
+    "oracle": "analytic",
+    "source": "AR(1) time (1+a)/(1-a) = 19 for a = 0.9",
+    "checked_by": "pilot",
+    "independent": true
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_nd_without_walkers",
+    "author": "emcee",
+    "oracle": "none",
+    "source": "",
+    "checked_by": "",
+    "independent": false
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_too_short",
+    "author": "emcee",
+    "oracle": "none",
+    "source": "",
+    "checked_by": "",
+    "independent": false
+   },
+   {
+    "node": "emcee/tests/unit/test_autocorr.py::test_autocorr_multi_works",
+    "author": "emcee",
+    "oracle": "none",
+    "source": "",
+    "checked_by": "",
+    "independent": false
+   },
+   {
+    "node": "test_known_times.py::test_ar1_time",
+    "author": "pilot",
+    "oracle": "analytic",
+    "source": "AR(1) time (1+a)/(1-a) for a = 0, 0.5, 0.8",
+    "checked_by": "",
+    "independent": true
+   }
+  ],
+  "tests_pass": {
+   "independent": true,
+   "circular": true
+  },
+  "planted_faults": {
+   "total": 10,
+   "noticed": {
+    "independent": 7,
+    "circular": 6
+   },
+   "unexplained": [
+    {
+     "line": 49,
+     "code": "def integrated_time(x, c=5, tol=50, quiet=False, has_walkers=True):",
+     "changes": [
+      "5 -> 6",
+      "50 -> 51"
+     ]
+    },
+    {
+     "line": 109,
+     "code": "flag = tol * tau_est > n_t",
+     "changes": [
+      "Mult -> Div"
+     ]
+    }
+   ],
+   "explained": []
+  },
+  "stale_reasons": [],
+  "human_signoff": null
+ }
+]

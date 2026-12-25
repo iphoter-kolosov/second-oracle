@@ -1,0 +1,11 @@
+--- dynesty/utils.py
++++ dynesty/utils.py
+@@ -1489,7 +1489,7 @@
+     with np.errstate(divide='ignore'):
+         loga = 2 * np.log(dlogvol)
+     saved_logzvar = np.maximum(
+-        np.cumsum(dlogvol**2) -
++        np.cumsum(dlogvol**2) +
+         2 * np.exp(np.logaddexp.accumulate(loga + logb) - saved_logz) +
+         np.exp(np.logaddexp.accumulate(loga + 2 * logb) - 2 * saved_logz), 0)
+     return saved_logwt, saved_logz, saved_logzvar, saved_h
